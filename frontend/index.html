@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tiltpick — tilted sheet inspector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>tiltpick</h1>
+  <span class="sub">tilted scan + heat raster · live row/col pick</span>
+</header>
+<main>
+  <section class="stage-wrap">
+    <canvas id="stage" width="900" height="720"></canvas>
+    <div class="hint">drag to pan · wheel to zoom · Shift+wheel or R/E to tilt</div>
+    <div id="readout" class="readout">move the pointer over the sheet</div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>View</h2>
+      <label>Rotation <input id="yaw" type="range" min="-180" max="180" value="0"> <output id="yawOut">0°</output></label>
+      <label>Zoom <input id="zoom" type="range" min="0.05" max="4" step="0.01" value="1"> <output id="zoomOut">100%</output></label>
+      <label class="check"><input id="heatOn" type="checkbox" checked> Heat raster</label>
+      <label class="check"><input id="gridOn" type="checkbox"> Grid outline</label>
+      <button id="fit">Fit sheet</button>
+      <button id="reset">Reset view</button>
+    </div>
+    <div class="card">
+      <h2>Pick</h2>
+      <div id="pick" class="pick">—</div>
+      <div class="row"><span>Contacts</span><b id="count">0</b></div>
+      <div class="row"><span>Inside</span><b id="inside">0</b></div>
+      <div class="row"><span>Empty</span><b id="empty">0</b></div>
+      <button id="export" disabled>Export contacts (JSON)</button>
+      <button id="clear">Clear</button>
+      <p class="note">Every click is stored with the exact viewport affine that
+      was live at click time. Feed the export to
+      <code>tiltpick-replay</code> to cross-check the native fast picker and
+      the per-cell reference.</p>
+    </div>
+    <div class="card">
+      <h2>Cross-check</h2>
+      <label class="check"><input id="autoCheck" type="checkbox" checked> Verify each click with the per-cell reference</label>
+      <div id="check" class="checkout">no contacts yet</div>
+    </div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
